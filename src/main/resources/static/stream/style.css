@@ -1,0 +1,39 @@
+:root { color-scheme:dark; font:16px/1.5 system-ui,sans-serif; background:#0c1016; color:#f5f6fc; --mint:#8bf6cc }
+* { box-sizing:border-box }
+body { margin:0 auto; width:min(1180px,92%) }
+header,nav,form,footer,strong { display:flex; align-items:center; gap:10px }
+header { justify-content:space-between; padding:24px 0 }
+strong { font-size:22px; letter-spacing:-1px }
+i { font:16px/32px system-ui; text-align:center; background:var(--mint); color:#101819; width:32px; border-radius:10px }
+button,input { font:inherit; border:1px solid #39434f; border-radius:10px; padding:10px 16px; background:#161e29; color:inherit }
+button { cursor:pointer; font-weight:600 }
+nav button { background:none; border-color:transparent; color:#b4bece }
+button:hover,button[aria-current] { color:var(--mint); background:#203533 }
+button:disabled { opacity:.55; cursor:default }
+.primary { background:var(--mint); color:#092821; border:0 }
+.hero { position:relative; isolation:isolate; overflow:hidden; border-radius:22px; padding:clamp(22px,5vw,64px); background:linear-gradient(110deg,#19273a 30%,#324672,#8879c8) }
+.hero:after { content:""; position:absolute; inset:-75% -15% -75% 42%; z-index:-1; transform:rotate(-32deg); background:repeating-radial-gradient(ellipse,#91f7da88 0 2px,transparent 3px 13px); mask-image:linear-gradient(90deg,transparent,black) }
+small { color:var(--mint); font-weight:700; letter-spacing:2px }
+h1 { font-size:clamp(32px,6vw,70px); letter-spacing:-.055em; margin:8px 0 20px; line-height:1.1 }
+input { min-width:0; width:100%; background:#101621 }
+form { max-width:490px }
+[hidden] { display:none }
+p { color:#bdc8d8; overflow-wrap:anywhere }
+#status { margin:26px 0 16px }
+#results { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr)); gap:18px }
+article { background:#161d27; border-radius:16px; padding:20px; border:1px solid #293443; overflow-wrap:anywhere }
+article.film { border-top:4px solid hsl(var(--hue) 69% 72%) }
+h2 { line-height:1.2; letter-spacing:-.035em; overflow-wrap:anywhere }
+article p { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden }
+footer { justify-content:center; margin:30px 0 }
+dialog { width:min(430px,94%); border:1px solid #445266; background:#151d29; border-radius:18px; padding:26px }
+dialog::backdrop { background:#050810cf }
+dialog form { display:grid }
+dialog label input { display:block; margin-top:4px }
+#close { float:right; font-size:22px; padding:1px 10px }
+#error { color:#ffadad }
+@media(max-width:680px) {
+  header { flex-wrap:wrap }
+  nav { order:3; width:100%; justify-content:space-between; gap:0 }
+  nav button { padding:8px 4px; font-size:14px }
+}
