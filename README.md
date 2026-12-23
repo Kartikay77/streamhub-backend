@@ -2,6 +2,10 @@
 
 A Spring Boot backend for a subscription and content streaming platform featuring JWT authentication, MySQL integration, Swagger API documentation, content discovery, favorites, subscriptions, and watch history management.
 
+## Web client
+
+Open [StreamHub](http://localhost:8080/stream/index.html) after starting the backend. See the [web client guide](STREAMHUB_UI.md) for setup, roles and tests.
+
 ## Tech Stack
 
 - Java 17
@@ -79,11 +83,8 @@ Implemented relational data model with MySQL
 Seeded reusable demo data for backend testing
 
 ## Future Improvements
-Add a React frontend for full-stack interaction
 Add Docker support for easier deployment
-Add integration tests for controllers and security flows
 Improve admin analytics/dashboard capabilities
-Add pagination and sorting for content APIs
 
 ## Author
 Kartikay Gupta

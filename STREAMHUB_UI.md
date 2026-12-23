@@ -1,13 +1,19 @@
 # StreamHub web client
 
-Start the configured Spring Boot service and open [/stream/index.html](http://localhost:8080/stream/index.html) on the same host and port. The browser loads static HTML, CSS and JavaScript directly from Spring. No separate build or dev server is required.
+Use Java 17 and Maven with MySQL and Redis running. Configure DB_URL, DB_USERNAME, DB_PASSWORD and JWT_SECRET in the environment. Use a private random JWT secret of at least 32 bytes. Set REDIS_HOST and REDIS_PORT if Redis is outside localhost:6379.
 
-The catalog uses existing database records. If empty, add content through the admin API. Sign in again after reloading the page because the token stays in memory. Membership changes update the existing subscription API immediately after confirmation. No payments are collected.
+Run `mvn spring-boot:run` and open [the web client](http://localhost:8080/stream/index.html) on the same host and port. Spring serves the static files directly. No frontend build is required.
 
-## Smoke test
+## Roles and behavior
 
-1. Browse anonymously, search for a title, open details and clear the search.
-2. Create a test account and sign in. Save a film and check Favorites.
-3. Select Basic, change to Premium and verify the active tier after each confirmation.
-4. Close the cancellation dialog without confirming and verify that Premium remains active. Then confirm cancellation and verify that no plan is active.
-5. Sign out and verify that Favorites and Membership require sign-in again.
+- **Visitor** — Search by partial title or exact genre, sort, page through the catalog and open a film to fetch its details. The search endpoints return lists, so the browser sorts those lists locally.
+- **Member** — Register and sign in, save favorites, log minutes from film details, review watch history and manage membership. The token stays in memory and clears on reload or sign-out.
+- **Admin** — Sign in with an existing ROLE_ADMIN account. Open Admin to view totals, create films and edit or delete catalog entries. Registration only creates regular users. The server checks permissions independently of the UI. A linked favorite or watch record may prevent deleting a film.
+
+The catalog starts empty without database records. Watch time is manually recorded. The API provides no media playback or payment processing. Subscription history shows stored records. Switching tiers updates the active record in place.
+
+## Tests
+
+- Run `mvn clean verify` to exercise the Spring controllers and security filters through MockMvc with an isolated H2 database and in-memory cache.
+- For the browser test, install Python Playwright and Chromium with `python -m pip install playwright` and `python -m playwright install chromium`. Run `python tests/stream_ui.py` from the repository root. This test uses intercepted API responses at 375px and 1280px.
+- For a live check, use a development database. Create a disposable film as an admin, change its title, check details and delete it before adding any linked records. On another film, sign in as a member, save a favorite, log minutes and verify both lists after signing in again. Select a plan, change it and confirm cancellation. Verify the canceled record and check dashboard totals as an admin.
