@@ -52,6 +52,6 @@ public class AuthService {
                 )
         );
 
-        return new AuthResponse(token);
+        return new AuthResponse(token, user.getRole().name());
     }
 }

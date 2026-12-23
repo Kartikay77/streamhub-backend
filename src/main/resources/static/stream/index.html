@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StreamHub · Film library</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<header>
+  <strong><i>▶</i> StreamHub</strong>
+  <nav aria-label="Main">
+    <button id="browse">Discover</button>
+    <button id="saved">Favorites</button>
+    <button id="watched">History</button>
+    <button id="admin" hidden>Admin</button>
+    <button id="plans">Membership</button>
+  </nav>
+  <button id="account">Sign in</button>
+</header>
+<main>
+  <section class="hero">
+    <small>STREAMHUB &nbsp; / &nbsp; CINEMA</small>
+    <h1 id="heading">Discover films</h1>
+    <form id="search" role="search">
+      <select id="mode" aria-label="Search by"><option value="title">Title</option><option value="genre">Genre</option></select>
+      <input type="search" aria-label="Search titles" placeholder="Search by title" maxlength="150">
+      <button class="primary">Search</button>
+    </form>
+  </section>
+  <div id="toolbar" hidden>
+    <button id="create" hidden>Add film</button>
+    <label>Sort by <select id="sort"><option value="title">Title</option><option value="genre">Genre</option><option value="releaseYear">Year</option><option value="rating">Rating</option><option value="id">ID</option></select></label>
+    <select id="direction" aria-label="Order"><option value="asc">Ascending</option><option value="desc">Descending</option></select>
+  </div>
+  <div id="stats"></div>
+  <p id="status" role="status"></p>
+  <section id="results" aria-label="Results"></section>
+  <section id="records"></section>
+  <footer id="pages"></footer>
+</main>
+<dialog aria-labelledby="title">
+  <button id="close" aria-label="Close">×</button>
+  <h2 id="title"></h2>
+  <div id="body"></div>
+  <p role="alert" id="error"></p>
+</dialog>
+</html>
